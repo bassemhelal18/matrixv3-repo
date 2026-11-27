@@ -1,0 +1,34 @@
+name: publish-pages-layout
+on:
+  push:
+    paths:
+      - '.github/workflows/build2.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild repo zip, addons.xml and listings
+        run: |
+          cat repo2_part_00 | base64 -d > zips/repository.matrixv3/repository.matrixv3-1.0.1.zip
+          echo "e5ad9b933bf5797edd196f1c1d4535333e531be040dab3f175a4b40bb5a629e6  zips/repository.matrixv3/repository.matrixv3-1.0.1.zip" | sha256sum -c -
+          git rm -q -f repo2_part_00 zips/repository.matrixv3/repository.matrixv3-1.0.0.zip addons.xml addons.xml.md5 || true
+          git rm -r -q -f b64 || true
+          mkdir -p /tmp/x1 /tmp/x2
+          unzip -q -o zips/plugin.video.matrixv3/plugin.video.matrixv3-2.0.67.zip 'plugin.video.matrixv3/addon.xml' -d /tmp/x1
+          unzip -q -o zips/repository.matrixv3/repository.matrixv3-1.0.1.zip 'repository.matrixv3/addon.xml' -d /tmp/x2
+          { echo '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'; echo '<addons>'; sed '1{/^<?xml/d}' /tmp/x1/plugin.video.matrixv3/addon.xml; sed '1{/^<?xml/d}' /tmp/x2/repository.matrixv3/addon.xml; echo '</addons>'; } > zips/addons.xml
+          printf '%s' "$(md5sum zips/addons.xml | cut -d' ' -f1)" > zips/addons.xml.md5
+          cat zips/addons.xml.md5; echo
+          [ "$(cat zips/addons.xml.md5)" = "c4eb0ecdb3093339b870763414f24973" ] || echo "md5 differs from local build (informational)"
+          for d in . zips zips/plugin.video.matrixv3 zips/repository.matrixv3; do
+            { echo '<!DOCTYPE html><html><head><meta charset="utf-8"><title>MatrixV3 repo</title></head><body><pre>'; (cd $d; for f in *; do [ "$f" = index.html ] && continue; if [ -d "$f" ]; then echo "<a href=\"$f/\">$f/</a>"; else echo "<a href=\"$f\">$f</a>"; fi; done); echo '</pre></body></html>'; } > $d/index.html
+          done
+          touch .nojekyll
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Pages layout: repo 1.0.1, addons.xml, listings"
+          git push
