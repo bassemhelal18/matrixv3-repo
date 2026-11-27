@@ -1,0 +1,27 @@
+name: assemble-zips
+on:
+  push:
+    paths:
+      - '.github/workflows/build.yml'
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode zips
+        run: |
+          mkdir -p zips/plugin.video.matrixv3 zips/repository.matrixv3
+          cat v3_part_* | base64 -d > zips/plugin.video.matrixv3/plugin.video.matrixv3-2.0.67.zip
+          cat repo_part_* | base64 -d > zips/repository.matrixv3/repository.matrixv3-1.0.0.zip
+          echo "d85566774ffd8863218a7af7e89980f96a7dd58229f5624256aa87e43e9f81da  zips/plugin.video.matrixv3/plugin.video.matrixv3-2.0.67.zip" | sha256sum -c -
+          echo "b9fd9a9e89871b72c287a9e063928c58b8f38b9f658324ba8e686ec16012b841  zips/repository.matrixv3/repository.matrixv3-1.0.0.zip" | sha256sum -c -
+          git rm -r -q -f b64 v3_part_* repo_part_*
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Assemble zips"
+          git push
