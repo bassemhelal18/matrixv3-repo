@@ -1,0 +1,121 @@
+# DRAFT: put this at .github/workflows/release.yml
+# It does NOT build the add-on. It only regenerates zips/addons.xml, zips/addons.xml.md5
+# and the index.html listings from the zips that are already committed under zips/.
+name: publish-index
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "true = build and upload as artifact only, push nothing"
+        type: boolean
+        default: true
+      keep:
+        description: "Keep only the newest N zips per add-on (0 = delete nothing)"
+        type: string
+        default: "0"
+  # Enable only after a successful manual dry run:
+  # push:
+  #   paths:
+  #     - 'zips/*/*.zip'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-index
+  cancel-in-progress: false
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate addons.xml, md5 and listings
+        env:
+          KEEP: ${{ github.event.inputs.keep || '0' }}
+        run: |
+          python3 - <<'PY'
+          import os, re, glob, zipfile, hashlib
+
+          keep = int(os.environ.get("KEEP", "0"))
+          zips_dir = "zips"
+
+          def vkey(path):
+              m = re.search(r"-(\d+(?:\.\d+)*)\.zip$", path)
+              return tuple(int(x) for x in m.group(1).split(".")) if m else (0,)
+
+          entries = []
+          for d in sorted(glob.glob(os.path.join(zips_dir, "*", ""))):
+              addon_id = os.path.basename(d.rstrip("/"))
+              found = sorted(glob.glob(os.path.join(d, addon_id + "-*.zip")), key=vkey)
+              if not found:
+                  continue
+              latest = found[-1]
+              with zipfile.ZipFile(latest) as z:
+                  xml = z.read(addon_id + "/addon.xml").decode("utf-8")
+              xml = re.sub(r"^\s*<\?xml[^>]*\?>\s*", "", xml).strip()
+              entries.append(xml)
+              print("using", latest)
+              if keep > 0:
+                  for old in found[:-keep]:
+                      print("pruning", old)
+                      os.remove(old)
+
+          if not entries:
+              raise SystemExit("no add-on zips found under zips/, refusing to write addons.xml")
+
+          out = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<addons>\n'
+          out += "\n".join(entries) + "\n</addons>\n"
+          with open(os.path.join(zips_dir, "addons.xml"), "w", encoding="utf-8") as f:
+              f.write(out)
+          md5 = hashlib.md5(out.encode("utf-8")).hexdigest()
+          with open(os.path.join(zips_dir, "addons.xml.md5"), "w") as f:
+              f.write(md5)  # no trailing newline, same as the old workflows
+          print("md5", md5)
+
+          head = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>MatrixV3 repo</title></head><body><pre>\n'
+          tail = "</pre></body></html>\n"
+          for d in [".", zips_dir] + glob.glob(os.path.join(zips_dir, "*", "")):
+              d = d.rstrip("/") or "."
+              names = sorted(n for n in os.listdir(d) if n != "index.html" and not n.startswith("."))
+              rows = ""
+              for n in names:
+                  label = n + "/" if os.path.isdir(os.path.join(d, n)) else n
+                  rows += '<a href="%s">%s</a>\n' % (label, label)
+              with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+                  f.write(head + rows + tail)
+          PY
+
+      - name: Sanity checks
+        run: |
+          grep -q 'id="plugin.video.matrixv3"' zips/addons.xml
+          grep -q 'id="repository.matrixv3"' zips/addons.xml
+          python3 -c "import xml.dom.minidom as m; m.parse('zips/addons.xml')"
+          test "$(md5sum zips/addons.xml | cut -d' ' -f1)" = "$(cat zips/addons.xml.md5)"
+          git status --short
+
+      - name: Upload result (always, for review)
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-index
+          path: |
+            zips/addons.xml
+            zips/addons.xml.md5
+            index.html
+            zips/index.html
+
+      - name: Commit and push
+        if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.dry_run == 'false' }}
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing changed"
+          else
+            git commit -m "Update repository index"
+            git push
+          fi
