@@ -121,6 +121,37 @@ class FailoverTests(unittest.TestCase):
         monitor = FakeMonitor(limit=10)
         self.assertEqual(self.fo._failure(STREAM, player, monitor), 'error')
 
+    def test_error_after_playback_started_does_not_switch(self):
+        player = FakeXbmcPlayer()
+
+        def hook(n):
+            player.clock += 1
+            if n == 3:
+                player.errored = True
+        monitor = FakeMonitor(limit=100, hook=hook)
+        self.assertIsNone(self.fo._failure(STREAM, player, monitor))
+
+    def test_run_never_switches_when_stuck_after_start(self):
+        player = FakeXbmcPlayer()
+        calls = []
+        monitor = FakeMonitor(limit=200)
+        self.fo.run(STREAM, 'first', [('second', 'play', 'https://x.example/2')],
+                    lambda l, k, u: calls.append(('check', l)) or 'https://cdn.example.com/2.m3u8',
+                    lambda s: calls.append(('play', s)),
+                    player=player, monitor=monitor)
+        self.assertEqual(calls, [])
+
+    def test_run_still_switches_on_error_before_start(self):
+        player = FakeXbmcPlayer(playing=False)
+        player.errored = True
+        calls = []
+        monitor = FakeMonitor(limit=10)
+        self.fo.run(STREAM, 'first', [('second', 'play', 'https://x.example/2')],
+                    lambda l, k, u: 'https://cdn.example.com/2.m3u8',
+                    lambda s: calls.append(s),
+                    player=player, monitor=monitor)
+        self.assertEqual(calls, ['https://cdn.example.com/2.m3u8'])
+
 
 if __name__ == '__main__':
     unittest.main()

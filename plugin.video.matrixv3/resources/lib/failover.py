@@ -42,6 +42,8 @@ def run(stream, label, rest, check, play, player=None, monitor=None):
         kodi.trace('failover: %s ended reason=%s' % (label, reason))
         if reason == 'aborted' or reason is None:
             return
+        if reason == 'stuck':  # الفيديو كان شغال وبقى واقف: ماينفعش نبدّل السيرفر وسط التشغيل
+            return
         kodi.log_error('failover: %s %s, trying the next server' % (label, reason))
         kodi.trace('failover: %s %s, next candidates=%s' % (label, reason, [l for l, _, _ in rest]))
         nxt = _next_working(rest, check)
@@ -82,7 +84,7 @@ def _failure(stream, player, monitor):
         if monitor.waitForAbort(POLL):
             return 'aborted'
         if player.errored:
-            return 'error'
+            return None if started else 'error'  # بعد ما الفيديو بدأ: ماينفعش نبدّل السيرفر وسط التشغيل
         if not (player.isPlayingVideo() and _same(player, base)):
             if started:
                 return None  # وقف: المستخدم أو الفيديو خلص
