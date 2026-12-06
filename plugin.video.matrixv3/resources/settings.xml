@@ -1,0 +1,544 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<settings version="1">
+    <section id="plugin.video.matrixv3">
+        <category id="general" label="30100">
+            <group id="lang" label="30101">
+                <setting id="tmdb.lang" type="string" label="30102" help="">
+                    <level>0</level>
+                    <default>ar</default>
+                    <constraints>
+                        <options>
+                            <option label="30103">ar</option>
+                            <option label="30104">en</option>
+                        </options>
+                    </constraints>
+                    <control type="list" format="string">
+                        <heading>30102</heading>
+                    </control>
+                </setting>
+            </group>
+            <group id="subs" label="30246">
+                <setting id="subs.enabled" type="boolean" label="30247" help="">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="subs.lang" type="string" label="30248" help="">
+                    <level>0</level>
+                    <default>ar</default>
+                    <control type="edit" format="string">
+                        <heading>30248</heading>
+                    </control>
+                </setting>
+            </group>
+            <group id="dns" label="30249">
+                <setting id="dns.server" type="string" label="30250" help="">
+                    <level>0</level>
+                    <default>system</default>
+                    <constraints>
+                        <options>
+                            <option label="30252">system</option>
+                            <option label="1.1.1.1">1.1.1.1</option>
+                            <option label="8.8.8.8">8.8.8.8</option>
+                            <option label="30253">custom</option>
+                        </options>
+                    </constraints>
+                    <control type="list" format="string">
+                        <heading>30250</heading>
+                    </control>
+                </setting>
+                <setting id="dns.custom" type="string" label="30251" help="">
+                    <level>0</level>
+                    <default>1.1.1.1</default>
+                    <control type="edit" format="string">
+                        <heading>30251</heading>
+                    </control>
+                </setting>
+            </group>
+            <group id="cache" label="30073">
+                <setting id="cache.enabled" type="boolean" label="30074" help="">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="diag.precheck" type="boolean" label="30230" help="">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="diag.debug" type="boolean" label="30236" help="">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="diag.trace" type="boolean" label="30237" help="">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="diag.clearcache" type="action" label="30238" help="">
+                    <level>0</level>
+                    <data>RunPlugin(plugin://plugin.video.matrixv3/?action=clear_cache)</data>
+                    <control type="button" format="action"/>
+                </setting>
+            </group>
+        </category>
+        <category id="tmdb" label="30110">
+            <group id="meta" label="30111">
+                <setting id="tmdb.enabled" type="boolean" label="30112" help="">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="tmdb.apikey" type="string" label="30113" help="">
+                    <level>3</level>
+                    <default>builtin</default>
+                    <control type="edit" format="string">
+                        <heading>30113</heading>
+                    </control>
+                </setting>
+                <setting id="tmdb.poster" type="string" label="30114" help="">
+                    <level>0</level>
+                    <default>w500</default>
+                    <constraints>
+                        <options>
+                            <option label="w342">w342</option>
+                            <option label="w500">w500</option>
+                            <option label="w780">w780</option>
+                            <option label="original">original</option>
+                        </options>
+                    </constraints>
+                    <control type="list" format="string">
+                        <heading>30114</heading>
+                    </control>
+                </setting>
+                <setting id="tmdb.backdrop" type="string" label="30115" help="">
+                    <level>0</level>
+                    <default>w1280</default>
+                    <constraints>
+                        <options>
+                            <option label="w780">w780</option>
+                            <option label="w1280">w1280</option>
+                            <option label="original">original</option>
+                        </options>
+                    </constraints>
+                    <control type="list" format="string">
+                        <heading>30115</heading>
+                    </control>
+                </setting>
+                <setting id="tmdb.clearlogo" type="boolean" label="30116" help="">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="tmdb.helper" type="boolean" label="30117" help="">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+            </group>
+        </category>
+        <category id="playback" label="30120">
+            <group id="res" label="30121">
+                <setting id="playback.mode" type="string" label="30124" help="">
+                    <level>0</level>
+                    <default>list</default>
+                    <constraints>
+                        <options>
+                            <option label="30125">list</option>
+                            <option label="30126">dialog</option>
+                            <option label="30127">auto</option>
+                        </options>
+                    </constraints>
+                    <control type="list" format="string">
+                        <heading>30124</heading>
+                    </control>
+                </setting>
+                <setting id="upnext.enabled" type="boolean" label="30128" help="">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="upnext.signal" type="string" label="30138" help="">
+                    <level>0</level>
+                    <default>normal</default>
+                    <constraints>
+                        <options>
+                            <option label="30139">normal</option>
+                            <option label="30140">delay</option>
+                            <option label="30141">off</option>
+                        </options>
+                    </constraints>
+                    <control type="list" format="string">
+                        <heading>30138</heading>
+                    </control>
+                </setting>
+                <setting id="tmdbhelper.install" type="action" label="30132" help="">
+                    <level>0</level>
+                    <data>RunPlugin(plugin://plugin.video.matrixv3/?action=install_player)</data>
+                    <control type="button" format="action">
+                        <close>true</close>
+                    </control>
+                </setting>
+                <setting id="playback.quality" type="string" label="30146" help="">
+                    <level>0</level>
+                    <default>site</default>
+                    <constraints>
+                        <options>
+                            <option label="30147">site</option>
+                            <option label="30148">1080</option>
+                            <option label="30149">720</option>
+                            <option label="30150">480</option>
+                            <option label="30151">360</option>
+                        </options>
+                    </constraints>
+                    <control type="list" format="string">
+                        <heading>30146</heading>
+                    </control>
+                </setting>
+                <setting id="playback.verify" type="boolean" label="30154" help="">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="resume.enabled" type="boolean" label="30143" help="">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="playback.resolvers_first" type="boolean" label="30122" help="">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+            </group>
+        </category>
+        <category id="sites" label="30130">
+            <group id="site_arabseed" label="30001">
+                <setting id="site.arabseed.enabled" type="boolean" label="30191" help="">
+                    <level>3</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="plugin_arabseed.domain" type="string" label="30072" help="">
+                    <level>3</level>
+                    <default>m.myseed.tv</default>
+                    <control type="edit" format="string">
+                        <heading>30072</heading>
+                    </control>
+                </setting>
+                <setting id="plugin_arabseed.alt" type="string" label="30233" help="">
+                    <level>3</level>
+                    <default>-</default>
+                    <control type="edit" format="string">
+                        <heading>30233</heading>
+                    </control>
+                </setting>
+            </group>
+            <group id="site_faselhd" label="30155">
+                <setting id="site.faselhd.enabled" type="boolean" label="30191" help="">
+                    <level>3</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="plugin_faselhd.domain" type="string" label="30167" help="">
+                    <level>3</level>
+                    <default>www.faselhd.cc</default>
+                    <control type="edit" format="string">
+                        <heading>30167</heading>
+                    </control>
+                </setting>
+                <setting id="plugin_faselhd.alt" type="string" label="30233" help="">
+                    <level>3</level>
+                    <default>-</default>
+                    <control type="edit" format="string">
+                        <heading>30233</heading>
+                    </control>
+                </setting>
+            </group>
+            <group id="site_topcinema" label="30186">
+                <setting id="site.topcinema.enabled" type="boolean" label="30191" help="">
+                    <level>3</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="plugin_topcinema.domain" type="string" label="30188" help="">
+                    <level>3</level>
+                    <default>topcinemaa.tv</default>
+                    <control type="edit" format="string">
+                        <heading>30188</heading>
+                    </control>
+                </setting>
+                <setting id="plugin_topcinema.alt" type="string" label="30233" help="">
+                    <level>3</level>
+                    <default>-</default>
+                    <control type="edit" format="string">
+                        <heading>30233</heading>
+                    </control>
+                </setting>
+            </group>
+            <group id="site_egydead" label="30193">
+                <setting id="site.egydead.enabled" type="boolean" label="30191" help="">
+                    <level>3</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="plugin_egydead.domain" type="string" label="30194" help="">
+                    <level>3</level>
+                    <default>egweg1.sbs</default>
+                    <control type="edit" format="string">
+                        <heading>30194</heading>
+                    </control>
+                </setting>
+                <setting id="plugin_egydead.alt" type="string" label="30233" help="">
+                    <level>3</level>
+                    <default>-</default>
+                    <control type="edit" format="string">
+                        <heading>30233</heading>
+                    </control>
+                </setting>
+            </group>
+            <group id="site_tuktukcinema" label="30206">
+                <setting id="site.tuktukcinema.enabled" type="boolean" label="30191" help="">
+                    <level>3</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="plugin_tuktukcinema.domain" type="string" label="30207" help="">
+                    <level>3</level>
+                    <default>tuktukcinemas.com</default>
+                    <control type="edit" format="string">
+                        <heading>30207</heading>
+                    </control>
+                </setting>
+                <setting id="plugin_tuktukcinema.alt" type="string" label="30233" help="">
+                    <level>3</level>
+                    <default>-</default>
+                    <control type="edit" format="string">
+                        <heading>30233</heading>
+                    </control>
+                </setting>
+            </group>
+            <group id="site_uhdmovies" label="30208">
+                <setting id="site.uhdmovies.enabled" type="boolean" label="30191" help="">
+                    <level>3</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="plugin_uhdmovies.domain" type="string" label="30209" help="">
+                    <level>3</level>
+                    <default>uhdmovies.ceo</default>
+                    <control type="edit" format="string">
+                        <heading>30209</heading>
+                    </control>
+                </setting>
+                <setting id="plugin_uhdmovies.alt" type="string" label="30233" help="">
+                    <level>3</level>
+                    <default>-</default>
+                    <control type="edit" format="string">
+                        <heading>30233</heading>
+                    </control>
+                </setting>
+            </group>
+            <group id="site_shahid4u" label="30210">
+                <setting id="site.shahid4u.enabled" type="boolean" label="30191" help="">
+                    <level>3</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="plugin_shahid4u.domain" type="string" label="30211" help="">
+                    <level>3</level>
+                    <default>shahed4u.here</default>
+                    <control type="edit" format="string">
+                        <heading>30211</heading>
+                    </control>
+                </setting>
+                <setting id="plugin_shahid4u.alt" type="string" label="30233" help="">
+                    <level>3</level>
+                    <default>-</default>
+                    <control type="edit" format="string">
+                        <heading>30233</heading>
+                    </control>
+                </setting>
+            </group>
+            <group id="site_cimalight" label="30212">
+                <setting id="site.cimalight.enabled" type="boolean" label="30191" help="">
+                    <level>3</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="plugin_cimalight.domain" type="string" label="30213" help="">
+                    <level>3</level>
+                    <default>e.cimalight.co</default>
+                    <control type="edit" format="string">
+                        <heading>30213</heading>
+                    </control>
+                </setting>
+                <setting id="plugin_cimalight.alt" type="string" label="30233" help="">
+                    <level>3</level>
+                    <default>-</default>
+                    <control type="edit" format="string">
+                        <heading>30233</heading>
+                    </control>
+                </setting>
+            </group>
+            <group id="site_cimawbs" label="30214">
+                <setting id="site.cimawbs.enabled" type="boolean" label="30191" help="">
+                    <level>3</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="plugin_cimawbs.domain" type="string" label="30215" help="">
+                    <level>3</level>
+                    <default>cima.my-cima.net</default>
+                    <control type="edit" format="string">
+                        <heading>30215</heading>
+                    </control>
+                </setting>
+                <setting id="plugin_cimawbs.alt" type="string" label="30233" help="">
+                    <level>3</level>
+                    <default>-</default>
+                    <control type="edit" format="string">
+                        <heading>30233</heading>
+                    </control>
+                </setting>
+            </group>
+            <group id="site_akwam" label="30216">
+                <setting id="site.akwam.enabled" type="boolean" label="30191" help="">
+                    <level>3</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="plugin_akwam.domain" type="string" label="30217" help="">
+                    <level>3</level>
+                    <default>akwam.ss</default>
+                    <control type="edit" format="string">
+                        <heading>30217</heading>
+                    </control>
+                </setting>
+                <setting id="plugin_akwam.alt" type="string" label="30233" help="">
+                    <level>3</level>
+                    <default>-</default>
+                    <control type="edit" format="string">
+                        <heading>30233</heading>
+                    </control>
+                </setting>
+            </group>
+            <group id="site_shooflive" label="30218">
+                <setting id="site.shooflive.enabled" type="boolean" label="30191" help="">
+                    <level>3</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="plugin_shooflive.domain" type="string" label="30219" help="">
+                    <level>3</level>
+                    <default>shooflive.watch</default>
+                    <control type="edit" format="string">
+                        <heading>30219</heading>
+                    </control>
+                </setting>
+                <setting id="plugin_shooflive.alt" type="string" label="30233" help="">
+                    <level>3</level>
+                    <default>-</default>
+                    <control type="edit" format="string">
+                        <heading>30233</heading>
+                    </control>
+                </setting>
+            </group>
+            <group id="site_moviztime" label="30220">
+                <setting id="site.moviztime.enabled" type="boolean" label="30191" help="">
+                    <level>3</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="plugin_moviztime.domain" type="string" label="30221" help="">
+                    <level>3</level>
+                    <default>moviztime.site</default>
+                    <control type="edit" format="string">
+                        <heading>30221</heading>
+                    </control>
+                </setting>
+                <setting id="plugin_moviztime.alt" type="string" label="30233" help="">
+                    <level>3</level>
+                    <default>-</default>
+                    <control type="edit" format="string">
+                        <heading>30233</heading>
+                    </control>
+                </setting>
+            </group>
+            <group id="site_taxielcima" label="30222">
+                <setting id="site.taxielcima.enabled" type="boolean" label="30191" help="">
+                    <level>3</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="plugin_taxielcima.domain" type="string" label="30223" help="">
+                    <level>3</level>
+                    <default>1xb.txcima.com</default>
+                    <control type="edit" format="string">
+                        <heading>30223</heading>
+                    </control>
+                </setting>
+                <setting id="plugin_taxielcima.alt" type="string" label="30233" help="">
+                    <level>3</level>
+                    <default>-</default>
+                    <control type="edit" format="string">
+                        <heading>30233</heading>
+                    </control>
+                </setting>
+            </group>
+            <group id="site_laroza" label="30234">
+                <setting id="site.laroza.enabled" type="boolean" label="30191" help="">
+                    <level>3</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="plugin_laroza.domain" type="string" label="30235" help="">
+                    <level>3</level>
+                    <default>laroza1.mom</default>
+                    <control type="edit" format="string">
+                        <heading>30235</heading>
+                    </control>
+                </setting>
+                <setting id="plugin_laroza.alt" type="string" label="30233" help="">
+                    <level>3</level>
+                    <default>-</default>
+                    <control type="edit" format="string">
+                        <heading>30233</heading>
+                    </control>
+                </setting>
+            </group>
+        </category>
+
+        <category id="updates" label="30080">
+            <group id="selfupdate" label="30081">
+                <setting id="update.self" type="boolean" label="30082" help="">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="update.repo" type="string" label="30083" help="">
+                    <level>3</level>
+                    <default>bassemhelal18/plugin.video.matrixv3</default>
+                    <control type="edit" format="string">
+                        <heading>30083</heading>
+                    </control>
+                </setting>
+                <setting id="update.branch" type="string" label="30084" help="">
+                    <level>3</level>
+                    <default>main</default>
+                    <control type="edit" format="string">
+                        <heading>30084</heading>
+                    </control>
+                </setting>
+            </group>
+            <group id="resolveurl" label="30085">
+                <setting id="update.resolveurl" type="boolean" label="30086" help="">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle"/>
+                </setting>
+            </group>
+        </category>
+    </section>
+</settings>

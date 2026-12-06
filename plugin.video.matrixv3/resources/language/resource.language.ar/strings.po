@@ -1,0 +1,744 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+msgctxt "#30001"
+msgid "Arabseed"
+msgstr "أراب سيد"
+
+msgctxt "#30002"
+msgid "Search"
+msgstr "بحث"
+
+msgctxt "#30010"
+msgid "Foreign Movies"
+msgstr "أفلام أجنبية"
+
+msgctxt "#30011"
+msgid "Arabic Movies"
+msgstr "أفلام عربية"
+
+msgctxt "#30012"
+msgid "Netflix Movies"
+msgstr "أفلام نتفليكس"
+
+msgctxt "#30013"
+msgid "Asian Movies"
+msgstr "أفلام آسيوية"
+
+msgctxt "#30014"
+msgid "Turkish Movies"
+msgstr "أفلام تركية"
+
+msgctxt "#30015"
+msgid "Classic Movies"
+msgstr "أفلام كلاسيكية"
+
+msgctxt "#30016"
+msgid "Animation Movies"
+msgstr "أفلام أنيميشن"
+
+msgctxt "#30017"
+msgid "Dubbed Movies"
+msgstr "أفلام مدبلجة"
+
+msgctxt "#30018"
+msgid "Indian Movies"
+msgstr "أفلام هندية"
+
+msgctxt "#30019"
+msgid "All Movies"
+msgstr "كل الأفلام"
+
+msgctxt "#30020"
+msgid "Foreign Series"
+msgstr "مسلسلات أجنبية"
+
+msgctxt "#30021"
+msgid "Arabic Series"
+msgstr "مسلسلات عربية"
+
+msgctxt "#30022"
+msgid "Netflix Series"
+msgstr "مسلسلات نتفليكس"
+
+msgctxt "#30023"
+msgid "Turkish Series"
+msgstr "مسلسلات تركية"
+
+msgctxt "#30024"
+msgid "Cartoon Series"
+msgstr "مسلسلات كرتون"
+
+msgctxt "#30025"
+msgid "Korean Series"
+msgstr "مسلسلات كورية"
+
+msgctxt "#30026"
+msgid "Dubbed Series"
+msgstr "مسلسلات مدبلجة"
+
+msgctxt "#30027"
+msgid "Egyptian Series"
+msgstr "مسلسلات مصرية"
+
+msgctxt "#30028"
+msgid "Indian Series"
+msgstr "مسلسلات هندية"
+
+msgctxt "#30029"
+msgid "WWE"
+msgstr "مصارعة حرة"
+
+msgctxt "#30030"
+msgid "TV Shows"
+msgstr "برامج تلفزيونية"
+
+msgctxt "#30031"
+msgid "Arabic Plays"
+msgstr "مسرحيات عربية"
+
+msgctxt "#30032"
+msgid "Ramadan Series"
+msgstr "مسلسلات رمضان"
+
+msgctxt "#30051"
+msgid "Something went wrong - check the log"
+msgstr "حصل خطأ - شوف اللوج"
+
+msgctxt "#30052"
+msgid "Section not found"
+msgstr "القسم ده مش موجود"
+
+msgctxt "#30053"
+msgid "No playable link found"
+msgstr "مفيش رابط شغال"
+
+msgctxt "#30054"
+msgid "No results"
+msgstr "مفيش نتايج"
+
+msgctxt "#30055"
+msgid "Next page"
+msgstr "الصفحة التالية"
+
+msgctxt "#30061"
+msgid "Updated to %s"
+msgstr "اتحدث لنسخة %s"
+
+msgctxt "#30062"
+msgid "Update failed"
+msgstr "التحديث فشل"
+
+msgctxt "#30063"
+msgid "Already up to date"
+msgstr "عندك آخر نسخة"
+
+msgctxt "#30070"
+msgid "General"
+msgstr "عام"
+
+msgctxt "#30071"
+msgid "Sites"
+msgstr "المواقع"
+
+msgctxt "#30072"
+msgid "Arabseed domain"
+msgstr "نطاق أراب سيد"
+
+msgctxt "#30073"
+msgid "Cache"
+msgstr "الكاش"
+
+msgctxt "#30074"
+msgid "Enable cache"
+msgstr "تفعيل الكاش"
+
+msgctxt "#30080"
+msgid "Updates"
+msgstr "التحديثات"
+
+msgctxt "#30081"
+msgid "MatrixV3 self-update"
+msgstr "تحديث MatrixV3"
+
+msgctxt "#30082"
+msgid "Update MatrixV3 from GitHub"
+msgstr "تحديث MatrixV3 من GitHub"
+
+msgctxt "#30083"
+msgid "GitHub repo (user/repo)"
+msgstr "مستودع GitHub (user/repo)"
+
+msgctxt "#30084"
+msgid "Branch"
+msgstr "الفرع (branch)"
+
+msgctxt "#30085"
+msgid "ResolveURL"
+msgstr "ResolveURL"
+
+msgctxt "#30086"
+msgid "Update ResolveURL from GitHub"
+msgstr "تحديث ResolveURL من GitHub"
+
+msgctxt "#30033"
+msgid "Korean Movies"
+msgstr "أفلام كورية"
+
+msgctxt "#30034"
+msgid "CimaNow"
+msgstr "سيما ناو"
+
+msgctxt "#30075"
+msgid "CimaNow domain"
+msgstr "نطاق سيما ناو"
+
+msgctxt "#30100"
+msgid "General"
+msgstr "عام"
+
+msgctxt "#30101"
+msgid "Language"
+msgstr "اللغة"
+
+msgctxt "#30102"
+msgid "Metadata language"
+msgstr "لغة بيانات الأفلام"
+
+msgctxt "#30103"
+msgid "Arabic"
+msgstr "عربي"
+
+msgctxt "#30104"
+msgid "English"
+msgstr "English"
+
+msgctxt "#30110"
+msgid "TMDb"
+msgstr "TMDb"
+
+msgctxt "#30111"
+msgid "Metadata"
+msgstr "البيانات"
+
+msgctxt "#30112"
+msgid "Fetch posters, plot and ids from TMDb"
+msgstr "جلب البوسترات والقصة والمعرّفات من TMDb"
+
+msgctxt "#30113"
+msgid "TMDb API key (builtin = built-in key)"
+msgstr "مفتاح TMDb (builtin = المفتاح المدمج)"
+
+msgctxt "#30114"
+msgid "Poster size"
+msgstr "حجم البوستر"
+
+msgctxt "#30115"
+msgid "Backdrop size"
+msgstr "حجم الخلفية"
+
+msgctxt "#30116"
+msgid "Show clearlogo"
+msgstr "عرض الـ clearlogo"
+
+msgctxt "#30117"
+msgid "TMDb Helper support (tmdb ids on every item)"
+msgstr "دعم TMDb Helper (معرّف TMDb على كل عنصر)"
+
+msgctxt "#30120"
+msgid "Playback"
+msgstr "التشغيل"
+
+msgctxt "#30121"
+msgid "Resolvers"
+msgstr "المحلّلات"
+
+msgctxt "#30122"
+msgid "Run MatrixV3 resolver pack before ResolveURL"
+msgstr "تشغيل محلّلات MatrixV3 قبل ResolveURL"
+
+msgctxt "#30123"
+msgid "Auto-play best source"
+msgstr "تشغيل أفضل مصدر تلقائياً"
+
+msgctxt "#30130"
+msgid "Sites"
+msgstr "المواقع"
+
+msgctxt "#30040"
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgctxt "#30124"
+msgid "Server selection on play"
+msgstr "طريقة اختيار السيرفر عند التشغيل"
+
+msgctxt "#30125"
+msgid "Resolve list (server directory)"
+msgstr "قايمة السيرفرات (resolve list)"
+
+msgctxt "#30126"
+msgid "Select dialog"
+msgstr "نافذة اختيار (dialog)"
+
+msgctxt "#30127"
+msgid "Auto (first working server)"
+msgstr "تلقائي (أول سيرفر شغال)"
+
+msgctxt "#30128"
+msgid "Up Next (needs service.upnext add-on)"
+msgstr "Up Next (محتاج إضافة service.upnext)"
+
+msgctxt "#30131"
+msgid "Choose a server"
+msgstr "اختار سيرفر"
+
+msgctxt "#30132"
+msgid "Install TMDb Helper player (MatrixV3)"
+msgstr "تثبيت player بتاع TMDb Helper (MatrixV3)"
+
+msgctxt "#30133"
+msgid "Player file installed and MatrixV3 set as default in TMDb Helper."
+msgstr "اتثبّت الـplayer وMatrixV3 بقى الافتراضي في TMDb Helper."
+
+msgctxt "#30134"
+msgid "Could not install the player file"
+msgstr "معرفتش أثبّت ملف الـ player"
+
+msgctxt "#30135"
+msgid "Show not found on the site"
+msgstr "المسلسل مش موجود في الموقع"
+
+msgctxt "#30136"
+msgid "Previous defaults (to restore):"
+msgstr "الافتراضي القديم (للرجوع له):"
+
+msgctxt "#30137"
+msgid "Could not set the default player automatically. Choose MatrixV3 in TMDb Helper > Players."
+msgstr "معرفتش أخليه الافتراضي تلقائياً. اختار MatrixV3 من TMDb Helper > Players."
+
+msgctxt "#30138"
+msgid "Up Next signal timing"
+msgstr "توقيت إشارة Up Next"
+
+msgctxt "#30139"
+msgid "Normal"
+msgstr "عادي"
+
+msgctxt "#30140"
+msgid "Delayed (about 6 seconds)"
+msgstr "متأخرة (حوالي 6 ثواني)"
+
+msgctxt "#30141"
+msgid "Off (let TMDb Helper handle it)"
+msgstr "مقفولة (سيب TMDb Helper يتصرف)"
+
+msgctxt "#30142"
+msgid "Continue watching"
+msgstr "كمّل مشاهدة"
+
+msgctxt "#30143"
+msgid "Save my position and mark watched at 90% (Continue watching)"
+msgstr "احفظ مكاني وعلّم اتشاف عند 90% (كمّل مشاهدة)"
+
+msgctxt "#30144"
+msgid "Continuing from %s"
+msgstr "هكمّل من %s"
+
+msgctxt "#30145"
+msgid "Nothing in progress yet"
+msgstr "مفيش حاجة بتتشاف دلوقتي"
+
+msgctxt "#30146"
+msgid "Auto mode: preferred quality"
+msgstr "وضع Auto: الجودة المفضلة"
+
+msgctxt "#30147"
+msgid "Site order (no preference)"
+msgstr "ترتيب الموقع (من غير تفضيل)"
+
+msgctxt "#30148"
+msgid "1080"
+msgstr "1080"
+
+msgctxt "#30149"
+msgid "720"
+msgstr "720"
+
+msgctxt "#30150"
+msgid "480"
+msgstr "480"
+
+msgctxt "#30151"
+msgid "360"
+msgstr "360"
+
+msgctxt "#30152"
+msgid "Movies"
+msgstr "أفلام"
+
+msgctxt "#30153"
+msgid "Series"
+msgstr "مسلسلات"
+
+msgctxt "#30154"
+msgid "Auto: check the server link before playing (403/404 -> next server)"
+msgstr "افحص رابط السيرفر قبل التشغيل في Auto (لو 403/404 يروح للي بعده)"
+
+msgctxt "#30155"
+msgid "FaselHD"
+msgstr "فاصل اتش دي"
+
+msgctxt "#30156"
+msgid "FaselHD: Recently added"
+msgstr "المضاف حديثاً"
+
+msgctxt "#30157"
+msgid "Foreign movies"
+msgstr "أفلام أجنبي"
+
+msgctxt "#30158"
+msgid "Dubbed movies"
+msgstr "أفلام مدبلجة"
+
+msgctxt "#30159"
+msgid "Hindi movies"
+msgstr "أفلام هندي"
+
+msgctxt "#30160"
+msgid "Asian movies"
+msgstr "أفلام آسيوي"
+
+msgctxt "#30161"
+msgid "Anime movies"
+msgstr "أفلام أنمي"
+
+msgctxt "#30162"
+msgid "Foreign series"
+msgstr "مسلسلات أجنبي"
+
+msgctxt "#30163"
+msgid "Asian series"
+msgstr "مسلسلات آسيوي"
+
+msgctxt "#30164"
+msgid "TV shows"
+msgstr "برامج"
+
+msgctxt "#30165"
+msgid "Anime"
+msgstr "أنمي"
+
+msgctxt "#30166"
+msgid "The site asked this device for a Cloudflare check"
+msgstr "الموقع طلب تحقق Cloudflare من جهازك"
+
+msgctxt "#30167"
+msgid "FaselHD domain"
+msgstr "نطاق فاصل اتش دي"
+
+msgctxt "#30168"
+msgid "Remove from Continue Watching"
+msgstr "شيل من كمّل مشاهدة"
+
+msgctxt "#30169"
+msgid "Removed from Continue Watching"
+msgstr "اتشال من كمّل مشاهدة"
+
+msgctxt "#30173"
+msgid "FaselHD refused this device (see log)"
+msgstr "FaselHD رفض الجهاز (شوف اللوج)"
+
+msgctxt "#30174"
+msgid "FaselHD opened OK"
+msgstr "FaselHD اتفتح تمام"
+
+msgctxt "#30176"
+msgid "%s needs a check. On your PC or phone (same wifi) open:"
+msgstr "%s محتاج فحص. من الكمبيوتر أو الموبايل (نفس الـwifi) افتح:"
+
+msgctxt "#30177"
+msgid "Press Back to cancel (valid 5 minutes)."
+msgstr "دوس Back للإلغاء (الكود صالح 5 دقايق)."
+
+msgctxt "#30178"
+msgid "Paired. Try again."
+msgstr "اتربط. جرّب تاني."
+
+msgctxt "#30179"
+msgid "Pairing was not completed."
+msgstr "الربط ماتمش."
+
+msgctxt "#30180"
+msgid "%s asked for a check. Pair now? (you pass the check yourself)"
+msgstr "%s طلب فحص. نربط دلوقتي؟ (إنت اللي بتعدّي الفحص بنفسك)"
+
+msgctxt "#30186"
+msgid "TopCinema"
+msgstr "توب سينما"
+
+msgctxt "#30187"
+msgid "Netflix Asian series"
+msgstr "مسلسلات نتفليكس آسيوي"
+
+msgctxt "#30188"
+msgid "TopCinema domain"
+msgstr "نطاق توب سينما"
+
+msgctxt "#30191"
+msgid "Enable this site"
+msgstr "تفعيل الموقع"
+
+msgctxt "#30192"
+msgid "Site is disabled in settings"
+msgstr "الموقع موقوف من الإعدادات"
+
+msgctxt "#30193"
+msgid "EgyDead"
+msgstr "اي جي ديد"
+
+msgctxt "#30194"
+msgid "EgyDead domain"
+msgstr "نطاق اي جي ديد"
+
+msgctxt "#30195"
+msgid "Movie collections"
+msgstr "سلاسل الأفلام"
+
+msgctxt "#30196"
+msgid "Documentary movies"
+msgstr "أفلام وثائقية"
+
+msgctxt "#30197"
+msgid "Documentary series"
+msgstr "مسلسلات وثائقية"
+
+msgctxt "#30198"
+msgid "Latino series"
+msgstr "مسلسلات لاتينية"
+
+msgctxt "#30199"
+msgid "African series"
+msgstr "مسلسلات أفريقية"
+
+msgctxt "#30200"
+msgid "Foreign series (dubbed)"
+msgstr "مسلسلات أجنبية مدبلجة"
+
+msgctxt "#30201"
+msgid "Turkish series (dubbed)"
+msgstr "مسلسلات تركية مدبلجة"
+
+msgctxt "#30202"
+msgid "Shows and concerts"
+msgstr "عروض وحفلات"
+
+msgctxt "#30203"
+msgid "Cartoon series"
+msgstr "مسلسلات كرتون"
+
+msgctxt "#30204"
+msgid "Open the movie collection"
+msgstr "فتح سلسلة الأفلام"
+
+msgctxt "#30205"
+msgid "This movie is not part of a collection"
+msgstr "الفيلم ده مش ضمن سلسلة"
+
+msgctxt "#30206"
+msgid "Tuktukcinema"
+msgstr "توك توك سينما"
+
+msgctxt "#30207"
+msgid "Tuktukcinema domain"
+msgstr "نطاق توك توك سينما"
+
+msgctxt "#30208"
+msgid "UHDMovies"
+msgstr "يو اتش دي موفيز"
+
+msgctxt "#30209"
+msgid "UHDMovies domain"
+msgstr "نطاق يو اتش دي موفيز"
+
+msgctxt "#30210"
+msgid "Shahid4u"
+msgstr "شاهد فور يو"
+
+msgctxt "#30211"
+msgid "Shahid4u domain"
+msgstr "نطاق شاهد فور يو"
+
+msgctxt "#30212"
+msgid "Cimalight"
+msgstr "سيما لايت"
+
+msgctxt "#30213"
+msgid "Cimalight domain"
+msgstr "نطاق سيما لايت"
+
+msgctxt "#30214"
+msgid "Cimawbs"
+msgstr "سيما وبس"
+
+msgctxt "#30215"
+msgid "Cimawbs domain"
+msgstr "نطاق سيما وبس"
+
+msgctxt "#30216"
+msgid "Akwam"
+msgstr "أكوام"
+
+msgctxt "#30217"
+msgid "Akwam domain"
+msgstr "نطاق أكوام"
+
+msgctxt "#30218"
+msgid "Shooflive"
+msgstr "شوف لايف"
+
+msgctxt "#30219"
+msgid "Shooflive domain"
+msgstr "نطاق شوف لايف"
+
+msgctxt "#30220"
+msgid "Moviztime"
+msgstr "وقت الأفلام"
+
+msgctxt "#30221"
+msgid "Moviztime domain"
+msgstr "نطاق وقت الأفلام"
+
+msgctxt "#30222"
+msgid "TaxiElCima"
+msgstr "تاكسي السيما"
+
+msgctxt "#30223"
+msgid "TaxiElCima domain"
+msgstr "نطاق تاكسي السيما"
+
+msgctxt "#30224"
+msgid "TV Series"
+msgstr "مسلسلات TV"
+
+msgctxt "#30225"
+msgid "TV Shows"
+msgstr "برامج وعروض TV"
+
+msgctxt "#30230"
+msgid "Check link before play (log only)"
+msgstr "فحص الرابط قبل التشغيل (لوج بس)"
+
+msgctxt "#30231"
+msgid "Movie not found on the sites"
+msgstr "الفيلم مش موجود في المواقع"
+
+msgctxt "#30232"
+msgid "TMDb play for series on this site is coming in a later version"
+msgstr "تشغيل المسلسلات من TMDb على الموقع ده جاي في نسخة جاية"
+
+msgctxt "#30233"
+msgid "Alternate domains (optional, comma separated; \"-\" = none)"
+msgstr "نطاقات بديلة (اختياري، بينها فاصلة؛ \"-\" = مفيش)"
+
+msgctxt "#30234"
+msgid "Laroza"
+msgstr "لاروزا"
+
+msgctxt "#30235"
+msgid "Laroza domain"
+msgstr "نطاق لاروزا"
+
+msgctxt "#30236"
+msgid "Debug mode (show real error on screen)"
+msgstr "وضع التشخيص (الخطأ الحقيقي يظهر على الشاشة)"
+
+msgctxt "#30237"
+msgid "تفاصيل التتبع في اللوج (بحث، كروت، سيرفرات، فحص، Up Next)"
+msgstr "تفاصيل التتبع في اللوج (بحث، كروت، سيرفرات، فحص، Up Next)"
+
+msgctxt "#30238"
+msgid "Clear cache now"
+msgstr "امسح الكاش دلوقتي"
+
+msgctxt "#30239"
+msgid "Cache cleared (%d files)"
+msgstr "الكاش اتمسح (%d ملف)"
+
+msgctxt "#30240"
+msgid "My List"
+msgstr "قائمتي"
+
+msgctxt "#30241"
+msgid "Add to My List"
+msgstr "ضيف لقائمتي"
+
+msgctxt "#30242"
+msgid "Remove from My List"
+msgstr "شيل من قائمتي"
+
+msgctxt "#30243"
+msgid "Added to My List"
+msgstr "اتضاف لقائمتي"
+
+msgctxt "#30244"
+msgid "Removed from My List"
+msgstr "اتشال من قائمتي"
+
+msgctxt "#30245"
+msgid "My List is empty"
+msgstr "قائمتي فاضية"
+
+msgctxt "#30246"
+msgid "Subtitles"
+msgstr "الترجمة"
+
+msgctxt "#30247"
+msgid "Download subtitles automatically on play"
+msgstr "نزّل الترجمة تلقائي وقت التشغيل"
+
+msgctxt "#30248"
+msgid "Subtitle language (2 letters, e.g. ar or en)"
+msgstr "لغة الترجمة (حرفين، زي ar أو en)"
+
+msgctxt "#30249"
+msgid "DNS"
+msgstr "DNS"
+
+msgctxt "#30250"
+msgid "DNS server for site domains"
+msgstr "سيرفر DNS لنطاقات المواقع"
+
+msgctxt "#30251"
+msgid "Custom DNS server (IPv4)"
+msgstr "سيرفر DNS مخصص (IPv4)"
+
+msgctxt "#30252"
+msgid "System DNS (default)"
+msgstr "DNS النظام (الافتراضي)"
+
+msgctxt "#30253"
+msgid "Custom..."
+msgstr "مخصص..."
+
+msgctxt "#30254"
+msgid "Select server from list"
+msgstr "اختيار السيرفر"
+
+msgctxt "#30255"
+msgid "the video could not be played"
+msgstr "الفيديو ماقدرش يشتغل"
+
+msgctxt "#30256"
+msgid "it did not start in time"
+msgstr "مابداش في الوقت"
+
+msgctxt "#30257"
+msgid "it got stuck while playing"
+msgstr "اتعلّق وهو شغال"
+
+msgctxt "#30258"
+msgid "%s failed: %s. No other server worked."
+msgstr "%s وقع: %s. مفيش سيرفر تاني اشتغل."

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="plugin.video.matrixv3" name="MatrixV3" version="2.0.95" provider-name="bassemhelal18">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+        <import addon="script.module.resolveurl"/>
+        <import addon="service.upnext" optional="true"/>
+        <import addon="script.module.qrcode" optional="true"/>
+    </requires>
+    <extension point="xbmc.python.pluginsource" library="default.py">
+        <provides>video</provides>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="ar_AR">MatrixV3 - أفلام ومسلسلات عربية وأجنبية</summary>
+        <summary lang="en_GB">MatrixV3 - Arabic and foreign movies and series</summary>
+        <description lang="ar_AR">نسخة نظيفة مكتوبة من الصفر: قلب جديد (routing وparams وhttp) ومواقع مجرّبة على مصادرها الحية.</description>
+        <description lang="en_GB">Clean rewrite from scratch: new core (routing, params, http) with sites verified against their live sources.</description>
+        <platform>all</platform>
+        <license>GPL-3.0-only</license>
+        <assets>
+            <icon>icon.png</icon>
+            <fanart>fanart.jpg</fanart>
+            <clearlogo>resources/art/clearlogo.png</clearlogo>
+        </assets>
+        <news>2.0.95 Debug build: detailed trace in the log (search, cards, servers, probes, failover, Up Next), with a setting to turn it off. Secrets are hidden from the log. Behavior unchanged.
+2.0.82 Auto mode moves on to the next server when a link breaks during playback. Arabseed: show names and episode names/numbers fixed.</news>
+    </extension>
+</addon>

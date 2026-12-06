@@ -1,0 +1,20 @@
+{
+  "name": "MatrixV3 Auto",
+  "plugin": "plugin.video.matrixv3",
+  "priority": 200,
+  "is_resolvable": "true",
+  "make_playlist": "true",
+  "episode_groups": "default",
+  "assert": {
+    "play_movie": [
+      "tmdb"
+    ],
+    "play_episode": [
+      "tmdb",
+      "season",
+      "episode"
+    ]
+  },
+  "play_movie": "plugin://plugin.video.matrixv3/?site=auto&action=tmdbplay&type=movie&tmdb_id={tmdb}",
+  "play_episode": "plugin://plugin.video.matrixv3/?site=auto&action=tmdbplay&type=tv&tmdb_id={tmdb}&season={season}&episode={episode}"
+}

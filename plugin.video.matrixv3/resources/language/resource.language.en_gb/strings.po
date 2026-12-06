@@ -1,0 +1,744 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_gb\n"
+
+msgctxt "#30001"
+msgid "Arabseed"
+msgstr ""
+
+msgctxt "#30002"
+msgid "Search"
+msgstr ""
+
+msgctxt "#30010"
+msgid "Foreign Movies"
+msgstr ""
+
+msgctxt "#30011"
+msgid "Arabic Movies"
+msgstr ""
+
+msgctxt "#30012"
+msgid "Netflix Movies"
+msgstr ""
+
+msgctxt "#30013"
+msgid "Asian Movies"
+msgstr ""
+
+msgctxt "#30014"
+msgid "Turkish Movies"
+msgstr ""
+
+msgctxt "#30015"
+msgid "Classic Movies"
+msgstr ""
+
+msgctxt "#30016"
+msgid "Animation Movies"
+msgstr ""
+
+msgctxt "#30017"
+msgid "Dubbed Movies"
+msgstr ""
+
+msgctxt "#30018"
+msgid "Indian Movies"
+msgstr ""
+
+msgctxt "#30019"
+msgid "All Movies"
+msgstr ""
+
+msgctxt "#30020"
+msgid "Foreign Series"
+msgstr ""
+
+msgctxt "#30021"
+msgid "Arabic Series"
+msgstr ""
+
+msgctxt "#30022"
+msgid "Netflix Series"
+msgstr ""
+
+msgctxt "#30023"
+msgid "Turkish Series"
+msgstr ""
+
+msgctxt "#30024"
+msgid "Cartoon Series"
+msgstr ""
+
+msgctxt "#30025"
+msgid "Korean Series"
+msgstr ""
+
+msgctxt "#30026"
+msgid "Dubbed Series"
+msgstr ""
+
+msgctxt "#30027"
+msgid "Egyptian Series"
+msgstr ""
+
+msgctxt "#30028"
+msgid "Indian Series"
+msgstr ""
+
+msgctxt "#30029"
+msgid "WWE"
+msgstr ""
+
+msgctxt "#30030"
+msgid "TV Shows"
+msgstr ""
+
+msgctxt "#30031"
+msgid "Arabic Plays"
+msgstr ""
+
+msgctxt "#30032"
+msgid "Ramadan Series"
+msgstr ""
+
+msgctxt "#30051"
+msgid "Something went wrong - check the log"
+msgstr ""
+
+msgctxt "#30052"
+msgid "Section not found"
+msgstr ""
+
+msgctxt "#30053"
+msgid "No playable link found"
+msgstr ""
+
+msgctxt "#30054"
+msgid "No results"
+msgstr ""
+
+msgctxt "#30055"
+msgid "Next page"
+msgstr ""
+
+msgctxt "#30061"
+msgid "Updated to %s"
+msgstr ""
+
+msgctxt "#30062"
+msgid "Update failed"
+msgstr ""
+
+msgctxt "#30063"
+msgid "Already up to date"
+msgstr ""
+
+msgctxt "#30070"
+msgid "General"
+msgstr ""
+
+msgctxt "#30071"
+msgid "Sites"
+msgstr ""
+
+msgctxt "#30072"
+msgid "Arabseed domain"
+msgstr ""
+
+msgctxt "#30073"
+msgid "Cache"
+msgstr ""
+
+msgctxt "#30074"
+msgid "Enable cache"
+msgstr ""
+
+msgctxt "#30080"
+msgid "Updates"
+msgstr ""
+
+msgctxt "#30081"
+msgid "MatrixV3 self-update"
+msgstr ""
+
+msgctxt "#30082"
+msgid "Update MatrixV3 from GitHub"
+msgstr ""
+
+msgctxt "#30083"
+msgid "GitHub repo (user/repo)"
+msgstr ""
+
+msgctxt "#30084"
+msgid "Branch"
+msgstr ""
+
+msgctxt "#30085"
+msgid "ResolveURL"
+msgstr ""
+
+msgctxt "#30086"
+msgid "Update ResolveURL from GitHub"
+msgstr ""
+
+msgctxt "#30033"
+msgid "Korean Movies"
+msgstr ""
+
+msgctxt "#30034"
+msgid "CimaNow"
+msgstr ""
+
+msgctxt "#30075"
+msgid "CimaNow domain"
+msgstr ""
+
+msgctxt "#30100"
+msgid "General"
+msgstr ""
+
+msgctxt "#30101"
+msgid "Language"
+msgstr ""
+
+msgctxt "#30102"
+msgid "Metadata language"
+msgstr ""
+
+msgctxt "#30103"
+msgid "Arabic"
+msgstr ""
+
+msgctxt "#30104"
+msgid "English"
+msgstr ""
+
+msgctxt "#30110"
+msgid "TMDb"
+msgstr ""
+
+msgctxt "#30111"
+msgid "Metadata"
+msgstr ""
+
+msgctxt "#30112"
+msgid "Fetch posters, plot and ids from TMDb"
+msgstr ""
+
+msgctxt "#30113"
+msgid "TMDb API key (builtin = built-in key)"
+msgstr ""
+
+msgctxt "#30114"
+msgid "Poster size"
+msgstr ""
+
+msgctxt "#30115"
+msgid "Backdrop size"
+msgstr ""
+
+msgctxt "#30116"
+msgid "Show clearlogo"
+msgstr ""
+
+msgctxt "#30117"
+msgid "TMDb Helper support (tmdb ids on every item)"
+msgstr ""
+
+msgctxt "#30120"
+msgid "Playback"
+msgstr ""
+
+msgctxt "#30121"
+msgid "Resolvers"
+msgstr ""
+
+msgctxt "#30122"
+msgid "Run MatrixV3 resolver pack before ResolveURL"
+msgstr ""
+
+msgctxt "#30123"
+msgid "Auto-play best source"
+msgstr ""
+
+msgctxt "#30130"
+msgid "Sites"
+msgstr ""
+
+msgctxt "#30040"
+msgid "Settings"
+msgstr "Settings"
+
+msgctxt "#30124"
+msgid "Server selection on play"
+msgstr ""
+
+msgctxt "#30125"
+msgid "Resolve list (server directory)"
+msgstr ""
+
+msgctxt "#30126"
+msgid "Select dialog"
+msgstr ""
+
+msgctxt "#30127"
+msgid "Auto (first working server)"
+msgstr ""
+
+msgctxt "#30128"
+msgid "Up Next (needs service.upnext add-on)"
+msgstr ""
+
+msgctxt "#30131"
+msgid "Choose a server"
+msgstr ""
+
+msgctxt "#30132"
+msgid "Install TMDb Helper player (MatrixV3)"
+msgstr ""
+
+msgctxt "#30133"
+msgid "Player file installed and MatrixV3 set as default in TMDb Helper."
+msgstr ""
+
+msgctxt "#30134"
+msgid "Could not install the player file"
+msgstr ""
+
+msgctxt "#30135"
+msgid "Show not found on the site"
+msgstr ""
+
+msgctxt "#30136"
+msgid "Previous defaults (to restore):"
+msgstr ""
+
+msgctxt "#30137"
+msgid "Could not set the default player automatically. Choose MatrixV3 in TMDb Helper > Players."
+msgstr ""
+
+msgctxt "#30138"
+msgid "Up Next signal timing"
+msgstr ""
+
+msgctxt "#30139"
+msgid "Normal"
+msgstr ""
+
+msgctxt "#30140"
+msgid "Delayed (about 6 seconds)"
+msgstr ""
+
+msgctxt "#30141"
+msgid "Off (let TMDb Helper handle it)"
+msgstr ""
+
+msgctxt "#30142"
+msgid "Continue watching"
+msgstr ""
+
+msgctxt "#30143"
+msgid "Save my position and mark watched at 90% (Continue watching)"
+msgstr ""
+
+msgctxt "#30144"
+msgid "Continuing from %s"
+msgstr ""
+
+msgctxt "#30145"
+msgid "Nothing in progress yet"
+msgstr ""
+
+msgctxt "#30146"
+msgid "Auto mode: preferred quality"
+msgstr ""
+
+msgctxt "#30147"
+msgid "Site order (no preference)"
+msgstr ""
+
+msgctxt "#30148"
+msgid "1080"
+msgstr ""
+
+msgctxt "#30149"
+msgid "720"
+msgstr ""
+
+msgctxt "#30150"
+msgid "480"
+msgstr ""
+
+msgctxt "#30151"
+msgid "360"
+msgstr ""
+
+msgctxt "#30152"
+msgid "Movies"
+msgstr ""
+
+msgctxt "#30153"
+msgid "Series"
+msgstr ""
+
+msgctxt "#30154"
+msgid "Auto: check the server link before playing (403/404 -> next server)"
+msgstr ""
+
+msgctxt "#30155"
+msgid "FaselHD"
+msgstr "FaselHD"
+
+msgctxt "#30156"
+msgid "FaselHD: Recently added"
+msgstr "FaselHD: Recently added"
+
+msgctxt "#30157"
+msgid "Foreign movies"
+msgstr "Foreign movies"
+
+msgctxt "#30158"
+msgid "Dubbed movies"
+msgstr "Dubbed movies"
+
+msgctxt "#30159"
+msgid "Hindi movies"
+msgstr "Hindi movies"
+
+msgctxt "#30160"
+msgid "Asian movies"
+msgstr "Asian movies"
+
+msgctxt "#30161"
+msgid "Anime movies"
+msgstr "Anime movies"
+
+msgctxt "#30162"
+msgid "Foreign series"
+msgstr "Foreign series"
+
+msgctxt "#30163"
+msgid "Asian series"
+msgstr "Asian series"
+
+msgctxt "#30164"
+msgid "TV shows"
+msgstr "TV shows"
+
+msgctxt "#30165"
+msgid "Anime"
+msgstr "Anime"
+
+msgctxt "#30166"
+msgid "The site asked this device for a Cloudflare check"
+msgstr "The site asked this device for a Cloudflare check"
+
+msgctxt "#30167"
+msgid "FaselHD domain"
+msgstr "FaselHD domain"
+
+msgctxt "#30168"
+msgid "Remove from Continue Watching"
+msgstr "Remove from Continue Watching"
+
+msgctxt "#30169"
+msgid "Removed from Continue Watching"
+msgstr "Removed from Continue Watching"
+
+msgctxt "#30173"
+msgid "FaselHD refused this device (see log)"
+msgstr "FaselHD refused this device (see log)"
+
+msgctxt "#30174"
+msgid "FaselHD opened OK"
+msgstr "FaselHD opened OK"
+
+msgctxt "#30176"
+msgid "%s needs a check. On your PC or phone (same wifi) open:"
+msgstr "%s needs a check. On your PC or phone (same wifi) open:"
+
+msgctxt "#30177"
+msgid "Press Back to cancel (valid 5 minutes)."
+msgstr "Press Back to cancel (valid 5 minutes)."
+
+msgctxt "#30178"
+msgid "Paired. Try again."
+msgstr "Paired. Try again."
+
+msgctxt "#30179"
+msgid "Pairing was not completed."
+msgstr "Pairing was not completed."
+
+msgctxt "#30180"
+msgid "%s asked for a check. Pair now? (you pass the check yourself)"
+msgstr "%s asked for a check. Pair now? (you pass the check yourself)"
+
+msgctxt "#30186"
+msgid "TopCinema"
+msgstr "TopCinema"
+
+msgctxt "#30187"
+msgid "Netflix Asian series"
+msgstr "Netflix Asian series"
+
+msgctxt "#30188"
+msgid "TopCinema domain"
+msgstr "TopCinema domain"
+
+msgctxt "#30191"
+msgid "Enable this site"
+msgstr ""
+
+msgctxt "#30192"
+msgid "Site is disabled in settings"
+msgstr ""
+
+msgctxt "#30193"
+msgid "EgyDead"
+msgstr ""
+
+msgctxt "#30194"
+msgid "EgyDead domain"
+msgstr ""
+
+msgctxt "#30195"
+msgid "Movie collections"
+msgstr ""
+
+msgctxt "#30196"
+msgid "Documentary movies"
+msgstr ""
+
+msgctxt "#30197"
+msgid "Documentary series"
+msgstr ""
+
+msgctxt "#30198"
+msgid "Latino series"
+msgstr ""
+
+msgctxt "#30199"
+msgid "African series"
+msgstr ""
+
+msgctxt "#30200"
+msgid "Foreign series (dubbed)"
+msgstr ""
+
+msgctxt "#30201"
+msgid "Turkish series (dubbed)"
+msgstr ""
+
+msgctxt "#30202"
+msgid "Shows and concerts"
+msgstr ""
+
+msgctxt "#30203"
+msgid "Cartoon series"
+msgstr ""
+
+msgctxt "#30204"
+msgid "Open the movie collection"
+msgstr ""
+
+msgctxt "#30205"
+msgid "This movie is not part of a collection"
+msgstr ""
+
+msgctxt "#30206"
+msgid "Tuktukcinema"
+msgstr ""
+
+msgctxt "#30207"
+msgid "Tuktukcinema domain"
+msgstr ""
+
+msgctxt "#30208"
+msgid "UHDMovies"
+msgstr ""
+
+msgctxt "#30209"
+msgid "UHDMovies domain"
+msgstr ""
+
+msgctxt "#30210"
+msgid "Shahid4u"
+msgstr ""
+
+msgctxt "#30211"
+msgid "Shahid4u domain"
+msgstr ""
+
+msgctxt "#30212"
+msgid "Cimalight"
+msgstr ""
+
+msgctxt "#30213"
+msgid "Cimalight domain"
+msgstr ""
+
+msgctxt "#30214"
+msgid "Cimawbs"
+msgstr ""
+
+msgctxt "#30215"
+msgid "Cimawbs domain"
+msgstr ""
+
+msgctxt "#30216"
+msgid "Akwam"
+msgstr ""
+
+msgctxt "#30217"
+msgid "Akwam domain"
+msgstr ""
+
+msgctxt "#30218"
+msgid "Shooflive"
+msgstr ""
+
+msgctxt "#30219"
+msgid "Shooflive domain"
+msgstr ""
+
+msgctxt "#30220"
+msgid "Moviztime"
+msgstr ""
+
+msgctxt "#30221"
+msgid "Moviztime domain"
+msgstr ""
+
+msgctxt "#30222"
+msgid "TaxiElCima"
+msgstr ""
+
+msgctxt "#30223"
+msgid "TaxiElCima domain"
+msgstr ""
+
+msgctxt "#30224"
+msgid "TV Series"
+msgstr ""
+
+msgctxt "#30225"
+msgid "TV Shows"
+msgstr ""
+
+msgctxt "#30230"
+msgid "Check link before play (log only)"
+msgstr ""
+
+msgctxt "#30231"
+msgid "Movie not found on the sites"
+msgstr ""
+
+msgctxt "#30232"
+msgid "TMDb play for series on this site is coming in a later version"
+msgstr ""
+
+msgctxt "#30233"
+msgid "Alternate domains (optional, comma separated; \"-\" = none)"
+msgstr ""
+
+msgctxt "#30234"
+msgid "Laroza"
+msgstr ""
+
+msgctxt "#30235"
+msgid "Laroza domain"
+msgstr ""
+
+msgctxt "#30236"
+msgid "Debug mode (show real error on screen)"
+msgstr ""
+
+msgctxt "#30237"
+msgid "Detailed trace in the log (search, cards, servers, probes, Up Next)"
+msgstr "Detailed trace in the log (search, cards, servers, probes, Up Next)"
+
+msgctxt "#30238"
+msgid "Clear cache now"
+msgstr ""
+
+msgctxt "#30239"
+msgid "Cache cleared (%d files)"
+msgstr ""
+
+msgctxt "#30240"
+msgid "My List"
+msgstr ""
+
+msgctxt "#30241"
+msgid "Add to My List"
+msgstr ""
+
+msgctxt "#30242"
+msgid "Remove from My List"
+msgstr ""
+
+msgctxt "#30243"
+msgid "Added to My List"
+msgstr ""
+
+msgctxt "#30244"
+msgid "Removed from My List"
+msgstr ""
+
+msgctxt "#30245"
+msgid "My List is empty"
+msgstr ""
+
+msgctxt "#30246"
+msgid "Subtitles"
+msgstr ""
+
+msgctxt "#30247"
+msgid "Download subtitles automatically on play"
+msgstr ""
+
+msgctxt "#30248"
+msgid "Subtitle language (2 letters, e.g. ar or en)"
+msgstr ""
+
+msgctxt "#30249"
+msgid "DNS"
+msgstr ""
+
+msgctxt "#30250"
+msgid "DNS server for site domains"
+msgstr ""
+
+msgctxt "#30251"
+msgid "Custom DNS server (IPv4)"
+msgstr ""
+
+msgctxt "#30252"
+msgid "System DNS (default)"
+msgstr ""
+
+msgctxt "#30253"
+msgid "Custom..."
+msgstr ""
+
+msgctxt "#30254"
+msgid "Select server from list"
+msgstr ""
+
+msgctxt "#30255"
+msgid "the video could not be played"
+msgstr ""
+
+msgctxt "#30256"
+msgid "it did not start in time"
+msgstr ""
+
+msgctxt "#30257"
+msgid "it got stuck while playing"
+msgstr ""
+
+msgctxt "#30258"
+msgid "%s failed: %s. No other server worked."
+msgstr ""
