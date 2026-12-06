@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.matrixv3" name="MatrixV3" version="2.0.95" provider-name="bassemhelal18">
+<addon id="plugin.video.matrixv3" name="MatrixV3" version="2.0.96" provider-name="bassemhelal18">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.resolveurl"/>
@@ -21,7 +21,8 @@
             <fanart>fanart.jpg</fanart>
             <clearlogo>resources/art/clearlogo.png</clearlogo>
         </assets>
-        <news>2.0.95 Debug build: detailed trace in the log (search, cards, servers, probes, failover, Up Next), with a setting to turn it off. Secrets are hidden from the log. Behavior unchanged.
+        <news>2.0.96 Fixed Arabseed series search and playback server switch on failure.
+2.0.95 Debug build: detailed trace in the log (search, cards, servers, probes, failover, Up Next), with a setting to turn it off. Secrets are hidden from the log. Behavior unchanged.
 2.0.82 Auto mode moves on to the next server when a link breaks during playback. Arabseed: show names and episode names/numbers fixed.</news>
     </extension>
 </addon>

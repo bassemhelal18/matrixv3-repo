@@ -62,6 +62,15 @@ def _same(player, base):
         return False
 
 
+def _paused(player):
+    """xbmc.Player مفيهوش isPaused، فبنسأل Kodi نفسه إن الفيديو متوقف بالإيد."""
+    try:
+        import xbmc
+        return bool(xbmc.getCondVisibility('Player.Paused'))
+    except Exception:
+        return False
+
+
 def _failure(stream, player, monitor):
     """ترجع سبب الفشل ('error' / 'late' / 'stuck')، أو None لو الفيديو خلص أو وقفه المستخدم، أو 'aborted'."""
     base = stream.split('|')[0]
@@ -83,7 +92,7 @@ def _failure(stream, player, monitor):
             continue
         started = True
         now = player.getTime()
-        if player.isPaused() or now != last:
+        if _paused(player) or now != last:
             still = 0
         else:
             still += POLL

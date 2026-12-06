@@ -201,7 +201,7 @@ def listing(p):
     rows, seen = [], set()
     for url, poster, name in found:
         series = _is_series(name)
-        title, year = _clean_title(name)
+        title, year = _clean_title(name, keep=(wanted,) if wanted else ())
         if wanted and wanted.casefold() not in title.casefold():
             kodi.trace('arabseed card: %r title=%r REJECTED (search word not in title)' % (name, title))
             continue
