@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addons>
-<addon id="plugin.video.matrixv3" name="MatrixV3" version="2.0.82" provider-name="bassemhelal18">
+<addon id="plugin.video.matrixv3" name="MatrixV3" version="2.0.97" provider-name="bassemhelal18">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.resolveurl"/>
@@ -22,7 +22,7 @@
             <fanart>fanart.jpg</fanart>
             <clearlogo>resources/art/clearlogo.png</clearlogo>
         </assets>
-        <news>2.0.82 Auto mode moves on to the next server when a link breaks during playback. Arabseed: show names and episode names/numbers fixed.</news>
+        <news>2.0.97 Arabseed series search fixed; switching to another server when a link stops in the middle fixed. 2.0.82 Auto mode moves on to the next server when a link breaks during playback. Arabseed: show names and episode names/numbers fixed.</news>
     </extension>
 </addon>
 <addon id="repository.matrixv3" name="MatrixV3 Repository" version="1.0.1" provider-name="bassemhelal18">
