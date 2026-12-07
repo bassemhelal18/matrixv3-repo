@@ -10,6 +10,7 @@ Every resolver is offline-testable: pass a fetch(url, referer) stub.
 """
 import json
 import re
+from html import unescape
 from urllib.parse import quote
 
 from resources.lib import http
@@ -71,11 +72,32 @@ class StardimaResolver(object):
 VIDTUBE_ORIGIN = 'https://down.vidtube.one/'
 
 
+_MEDIA_LINK = re.compile(
+    r'''(?:href|src|file)\s*[=:]\s*["'](https?://[^"'\s<>]+?\.(mp4|m3u8)(?:\?[^"'\s<>]*)?)["']''', re.I)
+
+
+def media_links(page):
+    """(mp4، m3u8) من صفحة VidTube بالترتيب اللي ظهر فيه. مابيشغّلش حاجة، بس بيقرا الصفحة."""
+    mp4, hls = [], []
+    for link, ext in _MEDIA_LINK.findall(unescape(page or '')):
+        (mp4 if ext.lower() == 'mp4' else hls).append(link)
+    return mp4, hls
+
+
+def is_vidtube(stream_url):
+    """الرابط جاي من VidTube؟ (الـOrigin في هيدرز التشغيل بتاعه فيه vidtube)."""
+    header = stream_url.partition('|')[2]
+    origins = [h.split('=', 1)[1] for h in header.split('&') if h.startswith('Origin=')]
+    return any('vidtube' in o.lower() for o in origins)
+
+
 class VidTubeResolver(object):
     """vidtube.one / down.vidtube.one.
     Embeds are disabled sitewide ("Embeds disabled2"), so the old embed
     scrape is dead. The /d/<id>.html download page lists quality variants
-    (l < n < h < x); each variant page holds one direct CDN mp4.
+    (l < n < h < x); each variant page holds a direct CDN link.
+    Order: the best-quality mp4 (variants tried from _x down); if no variant
+    has an mp4, the first HLS link found (played direct, without the stream engine).
     """
     domains = ('vidtube',)
     QUALITY_ORDER = ('_l', '_n', '_h', '_x')  # ascending; _x = 1080p
@@ -89,14 +111,19 @@ class VidTubeResolver(object):
         listing = fetch('https://%s/d/%s.html' % (host, vid))
         # روابط الجودات في صفحة التحميل: /d/<id>_x إلخ
         variants = re.findall(r'href="(/d/%s(_[lnhx])\.html)"' % re.escape(vid), listing)
-        if not variants:
-            # الصفحة نفسها فيها mp4 مباشر (جودة واحدة)
-            direct = re.search(r'href="(https?://[^"]+\.mp4[^"]*)"', listing)
-            return direct.group(1) if direct else ''
-        best = sorted(variants, key=lambda v: self.QUALITY_ORDER.index(v[1]))[-1]
-        page = fetch('https://%s%s' % (host, best[0]))
-        direct = re.search(r'href="(https?://[^"]+\.mp4[^"]*)"', page)
-        return direct.group(1) if direct else ''
+        if variants:
+            best_first = sorted(set(variants), key=lambda v: self.QUALITY_ORDER.index(v[1]), reverse=True)
+            pages = (fetch('https://%s%s' % (host, path)) for path, _ in best_first)  # صفحة صفحة: أول mp4 بيوقف
+        else:
+            pages = iter([listing])  # الصفحة نفسها فيها الرابط (جودة واحدة)
+        first_hls = ''
+        for page in pages:
+            mp4, hls = media_links(page)
+            if mp4:
+                return mp4[0]  # أعلى جودة فيها mp4 (الـmp4 بيتشغّل عادي من غير inputstream)
+            if hls and not first_hls:
+                first_hls = hls[0]
+        return first_hls
 
 
 class FileMirageResolver(object):

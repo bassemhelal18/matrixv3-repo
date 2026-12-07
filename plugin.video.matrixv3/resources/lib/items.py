@@ -8,7 +8,7 @@ import sys
 import xbmcgui
 import xbmcplugin
 
-from resources.lib import kodi, titles
+from resources.lib import kodi, resolvers, titles
 
 HANDLE = int(sys.argv[1]) if len(sys.argv) > 1 else -1
 
@@ -310,7 +310,8 @@ def make_listitem(stream_url, title='', meta=None, start_at=0, subtitles=''):
     kodi.log('play: ' + describe(stream_url))
     if kodi.setting('diag.precheck', 'false') == 'true':  # افتراضي مقفول: ممكن لينك بتوكن مرة واحدة
         precheck_log(stream_url)
-    if is_hls(base):
+    # VidTube: حتى الـHLS بيتشغّل مباشرة (زي mp4) بالهيدرز بعد |، من غير inputstream.adaptive (وضع تجريبي)
+    if is_hls(base) and not resolvers.is_vidtube(stream_url):
         try:
             ver = int(xbmc.getInfoLabel('System.BuildVersion').split('.')[0])
         except ValueError:
