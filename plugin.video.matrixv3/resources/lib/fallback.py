@@ -91,7 +91,8 @@ def play_headers(origin):
     """هيدرز التشغيل بعد |: User-Agent + Referer (صفحة الهوست). Origin معاها للهوستات اللي في ORIGIN_HOSTS."""
     h = '|User-Agent=' + quote(http.UA, safe='') + '&Referer=' + quote(origin, safe='')
     if any(w in origin for w in ORIGIN_HOSTS):
-        h += '&Origin=' + quote(origin, safe='')
+        # verifypeer=false: الـplayer مابيفحصش شهادة السيرفر للهوستات دي (زي resolvers.py وhttp.probe)
+        h += '&verifypeer=false&Origin=' + quote(origin, safe='')
     return h
 
 

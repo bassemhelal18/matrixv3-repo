@@ -79,10 +79,33 @@ class FallbackHeaderTests(unittest.TestCase):
         self.assertIn('&Referer=' + VIDTUBE_ORIGIN, h)
         self.assertIn('&Origin=' + VIDTUBE_ORIGIN, h)
 
+    def test_vidtube_play_headers_skip_certificate_check(self):
+        h = self.fb.play_headers('https://down.vidtube.one/')
+        self.assertTrue(h.startswith('|'), h)
+        self.assertIn('&verifypeer=false', h)
+
     def test_other_hosts_keep_referer_only(self):
         h = self.fb.play_headers('https://example.com/')
         self.assertIn('&Referer=', h)
         self.assertNotIn('Origin', h)
+
+    def test_other_hosts_do_not_skip_certificate_check(self):
+        h = self.fb.play_headers('https://example.com/')
+        self.assertNotIn('verifypeer', h)
+
+    def test_probe_skips_certificate_check_only_for_vidtube(self):
+        # الـprobe قبل التشغيل لازم يفحص بنفس الهيدرز: verifypeer=false = سياق من غير فحص شهادة
+        http = self.fb.http
+        seen = []
+
+        def fake_open(req, timeout=8, context=None):
+            seen.append(context)
+            raise ConnectionError('test: no network')  # probe بيرجّع 0 (مش مرفوض بالخطأ)
+        with mock.patch.object(http, '_probe_open', side_effect=fake_open):
+            http.probe('https://cdn.example/a/master.m3u8' + self.fb.play_headers('https://down.vidtube.one/'))
+            http.probe('https://cdn.example/a/master.m3u8' + self.fb.play_headers('https://example.com/'))
+        self.assertIsNotNone(seen[0])
+        self.assertIsNone(seen[1])
 
     def test_refused_first_link_gives_way_to_the_next_one(self):
         page = ('<script>jwplayer().setup({sources:[{file: "https://cdn1.example/a/master.m3u8"},'
@@ -99,6 +122,7 @@ class FallbackHeaderTests(unittest.TestCase):
             link = self.fb.resolve('https://down.vidtube.one/embed-abc.html', fetch=fetch)
         self.assertTrue(link.startswith('https://cdn2.example/b/master.m3u8|'), link)
         self.assertIn('&Origin=' + VIDTUBE_ORIGIN, link)
+        self.assertIn('&verifypeer=false', link)
         self.assertEqual(seen, ['https://cdn1.example/a/master.m3u8', 'https://cdn2.example/b/master.m3u8'])
 
     def test_all_refused_keeps_the_first_link(self):
@@ -158,6 +182,7 @@ class VidTubeResolverHeaderTests(unittest.TestCase):
         self.assertTrue(link.startswith('https://cdn.example/v.mp4?t=1|'), link)
         self.assertIn('&Referer=' + VIDTUBE_ORIGIN, link)
         self.assertIn('&Origin=' + VIDTUBE_ORIGIN, link)
+        self.assertIn('&verifypeer=false', link)
         self.assertNotIn('topcinema', link)
 
 
