@@ -10,6 +10,7 @@ Every resolver is offline-testable: pass a fetch(url, referer) stub.
 """
 import json
 import re
+from urllib.parse import quote
 
 from resources.lib import http
 from resources.lib import kodi
@@ -65,6 +66,9 @@ class StardimaResolver(object):
         m = re.search(r'sources:\s*\[\s*\{\s*file:\s*"([^"]+)"', page) or \
             re.search(r'file:\s*"([^"]+\.(?:m3u8|mp4)[^"]*)"', page)
         return m.group(1) if m else ''
+
+
+VIDTUBE_ORIGIN = 'https://down.vidtube.one/'
 
 
 class VidTubeResolver(object):
@@ -172,9 +176,14 @@ def resolve(url, fetch=None):
         link = resolver.resolve(url, fetch)
         if link and link.startswith('http'):
             kodi.log('pack resolver %s handled %s' % (type(resolver).__name__, url.split('/')[2]))
+            vidtube = isinstance(resolver, VidTubeResolver)
+            if vidtube:  # الفيديو بيتفتح من صفحة التحميل نفسها (زي المتصفح): Referer وOrigin بتوعها
+                referer = VIDTUBE_ORIGIN
             headers = '|User-Agent=' + UA + '&verifypeer=false'
             if referer:
-                headers += '&Referer=' + referer
+                headers += '&Referer=' + quote(referer, safe='')
+            if vidtube:
+                headers += '&Origin=' + quote(VIDTUBE_ORIGIN, safe='')
             return link + headers
         return None
     except Exception as e:

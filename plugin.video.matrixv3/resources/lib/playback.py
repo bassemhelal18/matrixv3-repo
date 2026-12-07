@@ -66,6 +66,25 @@ def _check(label, kind, url, verify):
     return stream
 
 
+RETRY_TRIES = 4  # سيرفرات نفس الفيلم اللي بنجرّبها قبل التشغيل لو الأول رفض (مش كلهم عشان الانتظار ميطولش)
+
+
+def first_working(candidates, limit=RETRY_TRIES):
+    """candidates = [(label, kind, url)] بالترتيب. بيرجّع (label, stream) لأول سيرفر يتحلّ والفحص قبل التشغيل
+    ماترفضوش (SSL/اتصال/404...)، أو None. ده قبل ما Kodi يبدأ، فمابيغيّرش السيرفر وسط التشغيل."""
+    for label, kind, url in candidates[:limit]:
+        stream = _stream_for(kind, url)
+        if not stream:
+            kodi.log_error('retry: %s did not resolve' % label)
+            continue
+        code = http.probe(stream)
+        if not http.refused(code):
+            kodi.log('retry: %s opens (probe %s), playing it' % (label, code or 'unknown'))
+            return label, stream
+        kodi.log_error('retry: %s refused before start (%s), trying the next one' % (label, 'no connection' if not code else 'HTTP %s' % code))
+    return None
+
+
 def _stream_for(kind, url):
     try:
         return STREAMERS[kind](url)

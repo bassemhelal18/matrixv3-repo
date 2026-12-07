@@ -327,13 +327,17 @@ def probe(stream, timeout=8):
     if not base.lower().startswith('http'):
         return 0
     headers = dict(parse_qsl(header))
+    ctx = None
+    if headers.pop('verifypeer', '') == 'false':  # زي Kodi: الشهادة مش بتتفحص للهوستات دي
+        import ssl
+        ctx = ssl._create_unverified_context()
     headers.setdefault('User-Agent', IOS_UA)
     headers['Range'] = 'bytes=0-65535'
     import socket
     t0 = time.time()
     host = logsafe.host_of(base)
     try:
-        r = _probe_open(Request(safe_url(base), headers=headers), timeout=timeout)
+        r = _probe_open(Request(safe_url(base), headers=headers), timeout=timeout, context=ctx)
         code = r.getcode()
         got = len(r.read(65536))  # لازم الداتا تيجي فعلاً، مش بس الهيدرز
         r.close()
@@ -354,6 +358,11 @@ def probe(stream, timeout=8):
         return 0
 
 
-def _probe_open(req, timeout=8):
+def refused(code):
+    """نتيجة probe بتقول إن السيرفر مش هيفتح الفيديو: مفيش اتصال (0)، داتا متأخرة (SLOW)، أو رفض/خطأ (4xx/5xx)."""
+    return not code or code < 0 or code >= 400
+
+
+def _probe_open(req, timeout=8, context=None):
     import urllib.request
-    return urllib.request.urlopen(req, timeout=timeout)
+    return urllib.request.urlopen(req, timeout=timeout, context=context)

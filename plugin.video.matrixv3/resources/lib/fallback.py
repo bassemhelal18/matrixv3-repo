@@ -84,6 +84,25 @@ def links_in(text):
     return sorted(found, key=_score, reverse=True)
 
 
+ORIGIN_HOSTS = ('vidtube',)  # الهوستات دي المتصفح بيبعت لها Origin زي الـReferer (الفيديو بيتفتح بيه)
+
+
+def play_headers(origin):
+    """هيدرز التشغيل بعد |: User-Agent + Referer (صفحة الهوست). Origin معاها للهوستات اللي في ORIGIN_HOSTS."""
+    h = '|User-Agent=' + quote(http.UA, safe='') + '&Referer=' + quote(origin, safe='')
+    if any(w in origin for w in ORIGIN_HOSTS):
+        h += '&Origin=' + quote(origin, safe='')
+    return h
+
+
+def _first_open(links, headers):
+    """أول رابط الفحص ماترفضهوش (مش SSL/اتصال/404...)، أو '' لو كلهم رفضوا."""
+    for link in links:
+        if not http.refused(http.probe(link + headers)):
+            return link
+    return ''
+
+
 def resolve(url, fetch=None, _depth=0):
     """يرجّع رابط تشغيل (مع Referer/UA) أو '' لو الصفحة مش من النوع ده. بيعدّي من غير ما يرمي خطأ."""
     fetch = fetch or _fetch
@@ -107,8 +126,11 @@ def resolve(url, fetch=None, _depth=0):
         if not found:
             kodi.log('fallback: no direct link on %s' % urlsplit(url).netloc)
             return ''
+        headers = play_headers(origin)
+        # أكتر من رابط في الصفحة: أول واحد بيفتح قبل التشغيل بياخد (لو كلهم رفضوا: الأول زي قبل كده)
+        pick = (_first_open(found[:3], headers) if len(found) > 1 else '') or found[0]
         kodi.log('fallback: V3 resolve handled %s' % urlsplit(url).netloc)
-        return found[0] + '|User-Agent=' + quote(http.UA, safe='') + '&Referer=' + quote(origin, safe='')
+        return pick + headers
     except Exception as e:
         kodi.log_error('fallback failed: %s' % e)
         return ''

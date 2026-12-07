@@ -325,20 +325,24 @@ def _download_servers(sUrl):
     return hosters.keep(out)
 
 
-def _collect(p):
-    """كل السيرفرات: ([(label, 'tcserver', 'id|i|صفحة')], mv). None لو مفيش سيرفرات.
+def _servers_for(sUrl):
+    """كل سيرفرات الفيلم/الحلقة: [(label, kind, spec)]. None لو مفيش سيرفرات.
     كل سيرفر بيتحل وقت التشغيل بس (طلب واحد)، مش كلهم مرة واحدة."""
-    sUrl = p.require('sUrl')
     watch = _watch_url(sUrl)
     page = _get(watch, referer=URL_MAIN)
-    mv = meta.carry(p, page=sUrl)
     servers = [(name, 'tcserver', '%s|%s|%s' % (i, s, watch)) for i, s, name in _server_list(page)]
     if not servers:
         kodi.log_error('topcinema hosts: no servers on %s (page %d bytes)' % (watch, len(page)))
-        return None, mv
+        return None
     servers += _download_servers(sUrl)
     kodi.log('topcinema hosts: %d servers for %s' % (len(servers), sUrl))
-    return servers, mv
+    return servers
+
+
+def _collect(p):
+    """كل السيرفرات: ([(label, 'tcserver', 'id|i|صفحة')], mv). None لو مفيش سيرفرات."""
+    sUrl = p.require('sUrl')
+    return _servers_for(sUrl), meta.carry(p, page=sUrl)
 
 
 def _iframe_of(spec):
@@ -396,11 +400,23 @@ def hosts(p):
     items.directory(rows, content='videos')
 
 
+def _same_title_others(p, spec):
+    """باقي سيرفرات نفس الفيلم/الحلقة (بترتيب القايمة) من غير السيرفر ده."""
+    sUrl = p.get('page', '')
+    servers = (_servers_for(sUrl) or []) if sUrl else []
+    return [s for s in servers if s[2] != spec]
+
+
 @route(SITE, 'server')
 def server(p):
-    """سيرفر من القايمة: نحله ونشغّله."""
+    """سيرفر من القايمة: نحله ونشغّله. قبل التشغيل: لو الرابط اترفض (SSL/اتصال/404) بنجرّب سيرفر تاني لنفس الفيلم."""
     spec = p.require('spec')
     stream = _stream_download(spec) if '$$' in spec else _stream_server(spec)
+    if not stream or http.refused(http.probe(stream)):
+        kodi.log_error('topcinema: the chosen server did not open before start, trying others of this title')
+        nxt = playback.first_working(_same_title_others(p, spec))
+        if nxt:
+            stream = nxt[1]
     if not stream:
         kodi.notify_error(kodi.t(30053))
         items.fail_resolved()
