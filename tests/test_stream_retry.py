@@ -8,16 +8,47 @@ No Kodi needed: the Kodi modules are replaced by small fakes before the addon is
 """
 import importlib
 import os
+import socket
 import sys
 import types
 import unittest
 from unittest import mock
+from urllib.error import URLError
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ADDON = os.path.join(ROOT, 'plugin.video.matrixv3')
 sys.path.insert(0, ADDON)
 
 VIDTUBE_ORIGIN = 'https%3A%2F%2Fdown.vidtube.one%2F'
+
+PLAYLIST = 'https://cdn.example/hls2/01/00084/x_,l,n,h,x,.urlset/master.m3u8?t=tok'
+PLAYLIST_HEADERS = '|User-Agent=UA&Referer=' + VIDTUBE_ORIGIN + '&Origin=' + VIDTUBE_ORIGIN + '&verifypeer=false'
+
+
+class _FakeResponse(object):
+    def __init__(self, code, body=b''):
+        self.code = code
+        self.body = body
+
+    def getcode(self):
+        return self.code
+
+    def read(self, n=-1):
+        return self.body[:n] if n and n > 0 else self.body
+
+    def close(self):
+        pass
+
+
+class _FakeParams(object):
+    def __init__(self, values):
+        self.values = values
+
+    def get(self, key, default=''):
+        return self.values.get(key, default)
+
+    def require(self, key):
+        return self.values[key]
 
 
 def _install_fake_kodi():
@@ -132,6 +163,57 @@ class FallbackHeaderTests(unittest.TestCase):
         self.assertTrue(link.startswith('https://cdn1.example/a/master.m3u8|'), link)
 
 
+class ProbeTimeoutTests(unittest.TestCase):
+    def setUp(self):
+        (self.http,) = _fresh('http')
+
+    def test_timed_out_playlist_probe_counts_as_refused(self):
+        def fake_open(req, timeout=8, context=None):
+            raise socket.timeout('timed out')
+        with mock.patch.object(self.http, '_probe_open', side_effect=fake_open):
+            code = self.http.probe(PLAYLIST + PLAYLIST_HEADERS)
+        self.assertEqual(code, self.http.SLOW)
+        self.assertTrue(self.http.refused(code))
+
+    def test_timeout_wrapped_in_url_error_counts_as_refused(self):
+        def fake_open(req, timeout=8, context=None):
+            raise URLError(socket.timeout('timed out'))
+        with mock.patch.object(self.http, '_probe_open', side_effect=fake_open):
+            self.assertTrue(self.http.refused(self.http.probe(PLAYLIST + PLAYLIST_HEADERS)))
+
+    def test_probe_waits_at_most_ten_seconds(self):
+        waits = []
+
+        def fake_open(req, timeout=8, context=None):
+            waits.append(timeout)
+            raise socket.timeout('timed out')
+        with mock.patch.object(self.http, '_probe_open', side_effect=fake_open):
+            self.http.probe(PLAYLIST + PLAYLIST_HEADERS)
+        self.assertEqual(waits, [10])
+
+    def test_probe_fetches_the_playlist_kodi_plays_with_its_headers(self):
+        seen = []
+
+        def fake_open(req, timeout=8, context=None):
+            seen.append(req)
+            return _FakeResponse(200, b'#EXTM3U\n')
+        with mock.patch.object(self.http, '_probe_open', side_effect=fake_open):
+            self.assertEqual(self.http.probe(PLAYLIST + PLAYLIST_HEADERS), 200)
+        req = seen[0]
+        self.assertEqual(req.full_url, PLAYLIST)
+        self.assertEqual(req.get_header('Origin'), 'https://down.vidtube.one/')
+        self.assertEqual(req.get_header('Referer'), 'https://down.vidtube.one/')
+        self.assertEqual(req.get_header('User-agent'), 'UA')
+        self.assertFalse(req.has_header('Range'))
+
+    def test_a_404_playlist_is_refused(self):
+        def fake_open(req, timeout=8, context=None):
+            from urllib.error import HTTPError
+            raise HTTPError(req.full_url, 404, 'Not Found', {}, None)
+        with mock.patch.object(self.http, '_probe_open', side_effect=fake_open):
+            self.assertEqual(self.http.probe(PLAYLIST + PLAYLIST_HEADERS), 404)
+
+
 class PlaybackRetryTests(unittest.TestCase):
     def setUp(self):
         (self.pb,) = _fresh('playback')
@@ -155,6 +237,18 @@ class PlaybackRetryTests(unittest.TestCase):
                 mock.patch.object(self.pb.http, 'probe', return_value=404):
             self.assertIsNone(self.pb.first_working(cands))
 
+    def test_timed_out_first_server_gives_way_to_the_next_one(self):
+        cands = [('A', 'tcserver', 'a'), ('B', 'tcserver', 'b')]
+        streams = self._streams({'a': 'https://a.example/x/master.m3u8|h', 'b': 'https://b.example/x/master.m3u8|h'})
+
+        def fake_open(req, timeout=8, context=None):
+            if 'a.example' in req.full_url:
+                raise socket.timeout('timed out')
+            return _FakeResponse(200, b'#EXTM3U\n')
+        with mock.patch.object(self.pb, '_stream_for', side_effect=streams), \
+                mock.patch.object(self.pb.http, '_probe_open', side_effect=fake_open):
+            self.assertEqual(self.pb.first_working(cands), ('B', 'https://b.example/x/master.m3u8|h'))
+
     def test_tries_are_capped(self):
         cands = [('S%d' % i, 'tcserver', str(i)) for i in range(10)]
         calls = []
@@ -166,6 +260,31 @@ class PlaybackRetryTests(unittest.TestCase):
                 mock.patch.object(self.pb.http, 'probe', return_value=0):
             self.assertIsNone(self.pb.first_working(cands))
         self.assertEqual(len(calls), self.pb.RETRY_TRIES)
+
+
+class TopCinemaServerRetryTests(unittest.TestCase):
+    def setUp(self):
+        (self.tc, self.pb) = _fresh('sites.topcinema', 'playback')
+
+    def test_list_server_that_times_out_before_start_hands_over_to_the_next_of_the_title(self):
+        spec_a = '1|0|https://site.example/watch/a'
+        spec_b = '2|0|https://site.example/watch/a'
+        servers = [('S1', 'tcserver', spec_a), ('S2', 'tcserver', spec_b)]
+        streams = {spec_a: 'https://a.example/x/master.m3u8|h', spec_b: 'https://b.example/x/master.m3u8|h'}
+        played = []
+
+        def fake_open(req, timeout=8, context=None):
+            if 'a.example' in req.full_url:
+                raise socket.timeout('timed out')
+            return _FakeResponse(200, b'#EXTM3U\n')
+        p = _FakeParams({'spec': spec_a, 'page': 'https://site.example/watch/a'})
+        with mock.patch.object(self.tc, '_stream_server', side_effect=lambda spec: streams.get(spec, '')), \
+                mock.patch.object(self.tc, '_servers_for', return_value=servers), \
+                mock.patch.dict(self.pb.STREAMERS, {'tcserver': lambda spec: streams.get(spec, '')}), \
+                mock.patch.object(self.pb, 'start', side_effect=lambda stream, p, fallbacks=None: played.append(stream)), \
+                mock.patch.object(self.pb.http, '_probe_open', side_effect=fake_open):
+            self.tc.server(p)
+        self.assertEqual(played, ['https://b.example/x/master.m3u8|h'])
 
 
 class VidTubeResolverHeaderTests(unittest.TestCase):

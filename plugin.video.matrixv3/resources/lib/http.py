@@ -316,9 +316,12 @@ def fetch_binary(url, timeout=60):
 SLOW = -1  # السيرفر قبل الاتصال بس ماجابش داتا في المهلة
 
 
-def probe(stream, timeout=8):
-    """فحص رخيص قبل التشغيل: نفس الهيدرز اللي Kodi هيبعتها (بعد |) + Range لأول 64KB، من غير كوكيز.
-    بيرجّع كود HTTP (200/206/403/404...)، أو SLOW (-1) لو الداتا ماجاتش في المهلة،
+PROBE_TIMEOUT = 10  # ثواني: فحص قبل التشغيل لازم يكون قصير (Kodi نفسه بيستنى أطول)
+
+
+def probe(stream, timeout=PROBE_TIMEOUT):
+    """فحص رخيص قبل التشغيل: نفس الرابط ونفس الهيدرز اللي Kodi هيبعتها (بعد |)، من غير كوكيز ولا Range،
+    وبنقرا أول 64KB بس. بيرجّع كود HTTP (200/206/403/404...)، أو SLOW (-1) لو الداتا ماجاتش في المهلة،
     أو 0 لو مانعرفش (مفيش نت/DNS): ساعتها ماننضمش لحاجة."""
     import urllib.request
     from urllib.error import HTTPError
@@ -332,7 +335,6 @@ def probe(stream, timeout=8):
         import ssl
         ctx = ssl._create_unverified_context()
     headers.setdefault('User-Agent', IOS_UA)
-    headers['Range'] = 'bytes=0-65535'
     import socket
     t0 = time.time()
     host = logsafe.host_of(base)
