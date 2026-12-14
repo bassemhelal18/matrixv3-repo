@@ -11,7 +11,7 @@ from resources.lib import kodi
 
 # الترتيب هنا هو ترتيب القائمة الرئيسية. label = رقم اسم الموقع في strings.po.
 SITES = (
-    {'id': 'arabseed', 'label': 30001, 'domain': 'm.myseed.tv', 'search': True},
+    {'id': 'arabseed', 'label': 30001, 'domain': 'myseed.tv', 'search': True},
     {'id': 'faselhd', 'label': 30155, 'domain': 'www.faselhd.cc', 'search': False},
     {'id': 'topcinema', 'label': 30186, 'domain': 'topcinemaa.tv', 'search': False},
     {'id': 'egydead', 'label': 30193, 'domain': 'egweg1.sbs', 'search': False},

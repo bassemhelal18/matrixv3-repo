@@ -222,7 +222,7 @@
                 </setting>
                 <setting id="plugin_arabseed.domain" type="string" label="30072" help="">
                     <level>3</level>
-                    <default>m.myseed.tv</default>
+                    <default>myseed.tv</default>
                     <control type="edit" format="string">
                         <heading>30072</heading>
                     </control>
