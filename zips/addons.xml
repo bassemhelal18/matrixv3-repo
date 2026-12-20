@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addons>
-<addon id="plugin.video.matrixv3" name="MatrixV3" version="2.0.99" provider-name="bassemhelal18">
+<addon id="plugin.video.matrixv3" name="MatrixV3" version="2.0.100" provider-name="bassemhelal18">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.resolveurl"/>
