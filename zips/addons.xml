@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addons>
-<addon id="plugin.video.matrixv3" name="MatrixV3" version="2.0.147" provider-name="bassemhelal18">
+<addon id="plugin.video.matrixv3" name="MatrixV3" version="2.0.148" provider-name="bassemhelal18">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.resolveurl"/>
@@ -22,7 +22,8 @@
             <fanart>fanart.jpg</fanart>
             <clearlogo>resources/art/clearlogo.png</clearlogo>
         </assets>
-        <news>2.0.147 CimaNow: العلامة v15 بتقرا قايمة الملفات اللي الصفحة حمّلتها من المتصفح، وبتاخد منها سيرفرات الفيديو زي VK ومشغّلات تانية. لسه متجربتش على الموقع الحي.
+        <news>2.0.148 CimaNow: السيرفرات في القايمة بقت بتتسمى بالموقع والجودة (زي VK 480p وForafile 720p)، وجيت لود اتخبى، وكلمات "فائق/عالي" اتشالت من الاسم. لسه متجربتش على الموقع الحي.
+2.0.147 CimaNow: العلامة v15 بتقرا قايمة الملفات اللي الصفحة حمّلتها من المتصفح، وبتاخد منها سيرفرات الفيديو زي VK ومشغّلات تانية. لسه متجربتش على الموقع الحي.
 2.0.146 CimaNow: كل صفحة بتفتحها العلامة v14 بتبعت وصفها للوج، ولسه متجربتش على الموقع الحي.
         2.0.145 CimaNow: سيرفر VK (vkvideo.ru) بقى بيتقرا بعد ما العلامة v13 تتنسخ من جديد في مكانها. لسه متجربش على الموقع الحي.
         2.0.144 CimaNow: العلامة (v12) بقت بتدوس على روابط التحميل اللي في صفحة التفاصيل بنفسها وتقرا الرابط اللي الموقع بيحطه فيها. روابط vk.com وvk.ru بقت متتخبيش، ومواقع الملفات المقفولة بتتعرض بس لو فيه محلل بيفتحها. ده لسه تجربة ومتتجربتش على الموقع الحي، ولو الصفحة مدتش الروابط اللوج هيقول كده.
